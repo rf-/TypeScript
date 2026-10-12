@@ -1,0 +1,46 @@
+//// [tests/cases/compiler/conflictMarkerJujutsuTriviaJsx2.tsx] ////
+
+=== conflictMarkerJujutsuTriviaJsx2.tsx ===
+declare namespace JSX {
+>JSX : Symbol(JSX, Decl(conflictMarkerJujutsuTriviaJsx2.tsx, 0, 0))
+
+    interface Element {
+>Element : Symbol(Element, Decl(conflictMarkerJujutsuTriviaJsx2.tsx, 0, 23))
+
+        __jsxElement: true;
+>__jsxElement : Symbol(Element.__jsxElement, Decl(conflictMarkerJujutsuTriviaJsx2.tsx, 1, 23))
+    }
+    interface IntrinsicElements {
+>IntrinsicElements : Symbol(IntrinsicElements, Decl(conflictMarkerJujutsuTriviaJsx2.tsx, 3, 5))
+
+        div: { children?: string };
+>div : Symbol(IntrinsicElements.div, Decl(conflictMarkerJujutsuTriviaJsx2.tsx, 4, 33))
+>children : Symbol(children, Decl(conflictMarkerJujutsuTriviaJsx2.tsx, 5, 14))
+    }
+}
+
+const selectedElement = <div>
+>selectedElement : Symbol(selectedElement, Decl(conflictMarkerJujutsuTriviaJsx2.tsx, 9, 5))
+>div : Symbol(JSX.IntrinsicElements.div, Decl(conflictMarkerJujutsuTriviaJsx2.tsx, 4, 33))
+
+<<<<<<< conflict 1 of 1
+%%%%%%% diff from: puqzxvrm 9be6077e "call c()"
+\\\\\\\        to: lnqukurm 3504bbcc "call a()"
+-     c();
++     a();
++++++++ selected 1234 "selected"
+selected
+</div>;
+>div : Symbol(JSX.IntrinsicElements.div, Decl(conflictMarkerJujutsuTriviaJsx2.tsx, 4, 33))
+
+const selectedValue = 1;
+>selectedValue : Symbol(selectedValue, Decl(conflictMarkerJujutsuTriviaJsx2.tsx, 18, 5))
+
+------- base 5678 "base"
+const discarded = <div>base</div>;
++++++++ other 9abc "theirs"
+const discarded = <div>theirs</div>;
+>>>>>>> conflict 1 of 1 ends
+const shared = 2;
+>shared : Symbol(shared, Decl(conflictMarkerJujutsuTriviaJsx2.tsx, 24, 5))
+

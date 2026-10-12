@@ -1,0 +1,50 @@
+conflictMarkerJujutsuTriviaJsx2.tsx(11,1): error TS1185: Merge conflict marker encountered.
+conflictMarkerJujutsuTriviaJsx2.tsx(12,1): error TS1185: Merge conflict marker encountered.
+conflictMarkerJujutsuTriviaJsx2.tsx(13,1): error TS1185: Merge conflict marker encountered.
+conflictMarkerJujutsuTriviaJsx2.tsx(16,1): error TS1185: Merge conflict marker encountered.
+conflictMarkerJujutsuTriviaJsx2.tsx(20,1): error TS1185: Merge conflict marker encountered.
+conflictMarkerJujutsuTriviaJsx2.tsx(22,1): error TS1185: Merge conflict marker encountered.
+conflictMarkerJujutsuTriviaJsx2.tsx(24,1): error TS1185: Merge conflict marker encountered.
+
+
+==== conflictMarkerJujutsuTriviaJsx2.tsx (7 errors) ====
+    declare namespace JSX {
+        interface Element {
+            __jsxElement: true;
+        }
+        interface IntrinsicElements {
+            div: { children?: string };
+        }
+    }
+    
+    const selectedElement = <div>
+    <<<<<<< conflict 1 of 1
+    ~~~~~~~
+!!! error TS1185: Merge conflict marker encountered.
+    %%%%%%% diff from: puqzxvrm 9be6077e "call c()"
+    ~~~~~~~
+!!! error TS1185: Merge conflict marker encountered.
+    \\\\\\\        to: lnqukurm 3504bbcc "call a()"
+    ~~~~~~~
+!!! error TS1185: Merge conflict marker encountered.
+    -     c();
+    +     a();
+    +++++++ selected 1234 "selected"
+    ~~~~~~~
+!!! error TS1185: Merge conflict marker encountered.
+    selected
+    </div>;
+    const selectedValue = 1;
+    ------- base 5678 "base"
+    ~~~~~~~
+!!! error TS1185: Merge conflict marker encountered.
+    const discarded = <div>base</div>;
+    +++++++ other 9abc "theirs"
+    ~~~~~~~
+!!! error TS1185: Merge conflict marker encountered.
+    const discarded = <div>theirs</div>;
+    >>>>>>> conflict 1 of 1 ends
+    ~~~~~~~
+!!! error TS1185: Merge conflict marker encountered.
+    const shared = 2;
+    

@@ -1,0 +1,37 @@
+//// [tests/cases/compiler/conflictMarkerJujutsuTriviaJsx1.tsx] ////
+
+=== conflictMarkerJujutsuTriviaJsx1.tsx ===
+declare namespace JSX {
+>JSX : Symbol(JSX, Decl(conflictMarkerJujutsuTriviaJsx1.tsx, 0, 0))
+
+    interface Element {
+>Element : Symbol(Element, Decl(conflictMarkerJujutsuTriviaJsx1.tsx, 0, 23))
+
+        __jsxElement: true;
+>__jsxElement : Symbol(Element.__jsxElement, Decl(conflictMarkerJujutsuTriviaJsx1.tsx, 1, 23))
+    }
+    interface IntrinsicElements {
+>IntrinsicElements : Symbol(IntrinsicElements, Decl(conflictMarkerJujutsuTriviaJsx1.tsx, 3, 5))
+
+        div: { children?: string };
+>div : Symbol(IntrinsicElements.div, Decl(conflictMarkerJujutsuTriviaJsx1.tsx, 4, 33))
+>children : Symbol(children, Decl(conflictMarkerJujutsuTriviaJsx1.tsx, 5, 14))
+    }
+}
+
+const x =
+>x : Symbol(x, Decl(conflictMarkerJujutsuTriviaJsx1.tsx, 9, 5))
+
+<<<<<<< conflict 1 of 1
++++++++ selected 1234 "selected"
+<div>left
+>div : Symbol(JSX.IntrinsicElements.div, Decl(conflictMarkerJujutsuTriviaJsx1.tsx, 4, 33))
+
+------- base 5678 "base"
+<div>base
++++++++ other 9abc "theirs"
+<div>theirs
+>>>>>>> conflict 1 of 1 ends
+</div>;
+>div : Symbol(JSX.IntrinsicElements.div, Decl(conflictMarkerJujutsuTriviaJsx1.tsx, 4, 33))
+

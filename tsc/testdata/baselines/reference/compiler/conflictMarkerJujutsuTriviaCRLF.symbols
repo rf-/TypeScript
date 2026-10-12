@@ -1,0 +1,23 @@
+//// [tests/cases/compiler/conflictMarkerJujutsuTriviaCRLF.ts] ////
+
+=== conflictMarkerJujutsuTriviaCRLF.ts ===
+class C {
+>C : Symbol(C, Decl(conflictMarkerJujutsuTriviaCRLF.ts, 0, 0))
+
+  foo() {
+>foo : Symbol(C.foo, Decl(conflictMarkerJujutsuTriviaCRLF.ts, 0, 9))
+
+<<<<<<< conflict 1 of 1
+%%%%%%% diff from: puqzxvrm 9be6077e "call c()"
+\\\\\\\        to: lnqukurm 3504bbcc "call a()"
+-     c();
++     a();
++++++++ uxvuvmmx 392ce8b5 "call b()"
+     b();
+>>>>>>> conflict 1 of 1 ends
+  }
+
+  public bar() { }
+>bar : Symbol(C.bar, Decl(conflictMarkerJujutsuTriviaCRLF.ts, 10, 3))
+}
+

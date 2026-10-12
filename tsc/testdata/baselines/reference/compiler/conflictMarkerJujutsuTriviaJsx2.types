@@ -1,0 +1,44 @@
+//// [tests/cases/compiler/conflictMarkerJujutsuTriviaJsx2.tsx] ////
+
+=== conflictMarkerJujutsuTriviaJsx2.tsx ===
+declare namespace JSX {
+    interface Element {
+        __jsxElement: true;
+>__jsxElement : true
+>true : true
+    }
+    interface IntrinsicElements {
+        div: { children?: string };
+>div : { children?: string; }
+>children : string | undefined
+    }
+}
+
+const selectedElement = <div>
+>selectedElement : JSX.Element
+><div><<<<<<< conflict 1 of 1%%%%%%% diff from: puqzxvrm 9be6077e "call c()"\\\\\\\        to: lnqukurm 3504bbcc "call a()"-     c();+     a();+++++++ selected 1234 "selected"selected</div> : JSX.Element
+>div : any
+
+<<<<<<< conflict 1 of 1
+%%%%%%% diff from: puqzxvrm 9be6077e "call c()"
+\\\\\\\        to: lnqukurm 3504bbcc "call a()"
+-     c();
++     a();
++++++++ selected 1234 "selected"
+selected
+</div>;
+>div : any
+
+const selectedValue = 1;
+>selectedValue : 1
+>1 : 1
+
+------- base 5678 "base"
+const discarded = <div>base</div>;
++++++++ other 9abc "theirs"
+const discarded = <div>theirs</div>;
+>>>>>>> conflict 1 of 1 ends
+const shared = 2;
+>shared : 2
+>2 : 2
+

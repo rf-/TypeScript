@@ -143,7 +143,7 @@ func TestConflictMarkerLineStart(t *testing.T) {
 			t.Parallel()
 			for _, marker := range []string{"<<<<<<< x", "======= x", ">>>>>>> x", "||||||| x"} {
 				text := test.prefix + marker
-				assert.Equal(t, isConflictMarkerTrivia(text, len(test.prefix)), test.expected, "%q", text)
+				assert.Equal(t, isConflictMarkerTrivia(text, len(test.prefix), nil), test.expected, "%q", text)
 			}
 		})
 	}
@@ -250,6 +250,62 @@ func TestScanJsxTokenConflictMarkerLineBreaks(t *testing.T) {
 
 			assert.Equal(t, s.ScanJsxTokenEx(true /*allowMultilineJsxText*/), ast.KindJsxText)
 			assert.Equal(t, s.TokenValue(), "after")
+		})
+	}
+}
+
+func TestSkipTriviaConflictMarkerInMidConflict(t *testing.T) {
+	t.Parallel()
+
+	gitText := "<<<<<<<<<<< selected\n" +
+		"const selected = 1;\n" +
+		"||||||||||| base\n" +
+		"const base = `\n" +
+		">>>>>>>\n" +
+		"`;\n" +
+		"===========\n" +
+		"const other = 2;\n" +
+		">>>>>>>>>>> end\n" +
+		"const shared = 3;\n"
+
+	jujutsuText := "<<<<<<<<<<< conflict 1 of 1\n" +
+		"+++++++++++ selected 1234 \"selected\"\n" +
+		"const selected = 1;\n" +
+		"----------- base 5678 \"base\"\n" +
+		"const base = `\n" +
+		">>>>>>>\n" +
+		"`;\n" +
+		"+++++++++++ other 9abc \"other\"\n" +
+		"const other = 2;\n" +
+		">>>>>>>>>>> conflict 1 of 1 ends\n" +
+		"const shared = 3;\n"
+
+	tests := []struct {
+		name       string
+		text       string
+		startAfter string
+		expected   string
+	}{
+		{
+			name:       "Git diff3 conflict from selected snapshot",
+			text:       gitText,
+			startAfter: "const selected = 1;",
+			expected:   "const shared = 3;",
+		},
+		{
+			name:       "Jujutsu conflict from selected snapshot",
+			text:       jujutsuText,
+			startAfter: "const selected = 1;",
+			expected:   "const shared = 3;",
+		},
+	}
+
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			t.Parallel()
+			start := strings.Index(test.text, test.startAfter) + len(test.startAfter)
+			expected := strings.Index(test.text, test.expected)
+			assert.Equal(t, SkipTriviaEx(test.text, start, nil), expected)
 		})
 	}
 }

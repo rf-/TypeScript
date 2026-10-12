@@ -1,0 +1,38 @@
+conflictMarkerJujutsuTriviaJsx1.tsx(11,1): error TS1185: Merge conflict marker encountered.
+conflictMarkerJujutsuTriviaJsx1.tsx(12,1): error TS1185: Merge conflict marker encountered.
+conflictMarkerJujutsuTriviaJsx1.tsx(14,1): error TS1185: Merge conflict marker encountered.
+conflictMarkerJujutsuTriviaJsx1.tsx(16,1): error TS1185: Merge conflict marker encountered.
+conflictMarkerJujutsuTriviaJsx1.tsx(18,1): error TS1185: Merge conflict marker encountered.
+
+
+==== conflictMarkerJujutsuTriviaJsx1.tsx (5 errors) ====
+    declare namespace JSX {
+        interface Element {
+            __jsxElement: true;
+        }
+        interface IntrinsicElements {
+            div: { children?: string };
+        }
+    }
+    
+    const x =
+    <<<<<<< conflict 1 of 1
+    ~~~~~~~
+!!! error TS1185: Merge conflict marker encountered.
+    +++++++ selected 1234 "selected"
+    ~~~~~~~
+!!! error TS1185: Merge conflict marker encountered.
+    <div>left
+    ------- base 5678 "base"
+    ~~~~~~~
+!!! error TS1185: Merge conflict marker encountered.
+    <div>base
+    +++++++ other 9abc "theirs"
+    ~~~~~~~
+!!! error TS1185: Merge conflict marker encountered.
+    <div>theirs
+    >>>>>>> conflict 1 of 1 ends
+    ~~~~~~~
+!!! error TS1185: Merge conflict marker encountered.
+    </div>;
+    
